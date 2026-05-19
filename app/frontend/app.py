@@ -4,6 +4,7 @@ import requests
 from components.input_form import patient_input_form
 from components.prediction_card import show_prediction
 from components.risk_gauge import show_risk_gauge
+from components.shap_explainer import show_shap_explanation
 
 
 st.set_page_config(
@@ -33,6 +34,7 @@ if st.button("Run AI Prediction"):
         )
 
         show_risk_gauge(result["probability"])
+        show_shap_explanation(data)
 
     else:
         st.error("API connection failed.")
