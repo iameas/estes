@@ -5,8 +5,7 @@ import numpy as np
 
 app = FastAPI()
 
-model = joblib.load("models/estes_ai_model.pkl")
-features = joblib.load("models/features.pkl")
+model = joblib.load("models/estes_ai_pipeline.pkl")
 
 class PatientData(BaseModel):
     radius_mean: float
