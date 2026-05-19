@@ -2,6 +2,7 @@ import streamlit as st
 import shap
 import numpy as np
 import joblib
+import matplotlib.pyplot as plt
 
 model = joblib.load("models/estes_ai_pipeline.pkl")
 
@@ -12,9 +13,16 @@ def show_shap_explanation(input_data_dict):
 
     input_array = np.array([list(input_data_dict.values())])
 
-    explainer = shap.Explainer(model.named_steps["model"])
+    explainer = shap.TreeExplainer(model.named_steps["model"])
 
-    shap_values = explainer(input_array)
+    shap_values = explainer.shap_values(input_array)
 
-    st.set_option('deprecation.showPyplotGlobalUse', False)
-    st.pyplot(shap.plots.waterfall(shap_values[0]))
+    fig = plt.figure()
+    shap.summary_plot(
+        shap_values,
+        input_array,
+        feature_names=list(input_data_dict.keys()),
+        show=False
+    )
+
+    st.pyplot(fig)
