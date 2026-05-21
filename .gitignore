@@ -1,0 +1,16 @@
+vision/data/d
+data/
+
+*.pkl
+*.pth
+
+_pycache_/
+*.pyc 
+
+venv/
+env/
+
+.ipynb_checkpoints
+
+.DS_Store
+Thumbs.db
