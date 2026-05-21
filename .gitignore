@@ -1,16 +1,12 @@
-vision/data/d
-data/
+vision/data/
 
-*.pkl
-*.pth
-
-_pycache_/
+# _pycache_/
 *.pyc 
 
 venv/
 env/
 
-.ipynb_checkpoints
+# .ipynb_checkpoints
 
 .DS_Store
 Thumbs.db
