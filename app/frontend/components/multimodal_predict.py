@@ -10,7 +10,7 @@ import streamlit as st
 import tempfile
 
 from fusion.predictor import run_fusion
-from vision.train import BreastCancerCNN
+from vision.model import BreastCancerCNN
 
 device = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"

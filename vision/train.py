@@ -5,6 +5,8 @@ import torch.optim as optim
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 
+from vision.model import BreastCancerCNN
+
 device = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
 )
@@ -26,39 +28,6 @@ dataloader = DataLoader(
     batch_size=32,
     shuffle=True
 )
-
-class BreastCancerCNN(nn.Module):
-
-    def __init__(self):
-        super(BreastCancerCNN, self).__init__()
-
-        self.conv_layers = nn.Sequential(
-
-            nn.Conv2d(3, 16, kernel_size=3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2),
-
-            nn.Conv2d(16, 32, kernel_size=3, padding=1),
-            nn.ReLU(),
-            nn.MaxPool2d(2)
-        )
-
-        self.fc_layers = nn.Sequential(
-
-            nn.Flatten(),
-
-            nn.Linear(32 * 56 * 56, 128),
-            nn.ReLU(),
-
-            nn.Linear(128, 2)
-        )
-
-    def forward(self, x):
-
-        x = self.conv_layers(x)
-        x = self.fc_layers(x)
-
-        return x
 
 model = BreastCancerCNN().to(device)
 

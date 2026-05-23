@@ -3,7 +3,7 @@ import os
 sys.path.append(os.path.abspath("."))
 
 import torch
-from vision.train import BreastCancerCNN
+from vision.model import BreastCancerCNN
 from fusion.predictor import run_fusion
 
 

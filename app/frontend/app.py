@@ -1,5 +1,4 @@
 import streamlit as st
-import requests
 
 from components.input_form import patient_input_form
 from components.prediction_card import show_prediction
@@ -66,23 +65,3 @@ if st.button("Run AI Prediction"):
         )
 
         show_shap_explanation(data)
-
-    response = requests.post(
-        "http://127.0.0.1:8000/predict",
-        json=data
-    )
-
-    if response.status_code == 200:
-
-        result = response.json()
-
-        show_prediction(
-            result["prediction"],
-            result["probability"]
-        )
-
-        show_risk_gauge(result["probability"])
-        show_shap_explanation(data)
-
-    else:
-        st.error("API connection failed.")
